@@ -39,6 +39,8 @@ def main():
     erreurs, alertes = [], []
     if re.search(r"\brm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+(/|~|\$HOME|\*)(\s|$)", cmd_brut):
         erreurs.append("BOUCLIER ANTI-DESTRUCTION : Suppression recursive sur un dossier racine interdite !")
+    if re.search(r"\brm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+(/|~|\$HOME|\*)(\s|$)", cmd_brut):
+        erreurs.append("BOUCLIER ANTI-DESTRUCTION : Suppression recursive sur un dossier racine interdite !")
     
     for tag in re.findall(r"<<\s*['\"]?([A-Za-z0-9_]+)['\"]?", cmd_brut):
         if len(re.findall(rf"^\s*{tag}\s*$", cmd_brut, re.M)) < 1:
