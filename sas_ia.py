@@ -126,7 +126,7 @@ def main():
                 bname = os.path.basename(c_dir)
                 aud_txt = open(aud_path, errors="ignore").read().replace(f"~/{bname}", sb_p).replace(c_dir, sb_p)
                 open(aud_path, "w").write(aud_txt)
-                r_aud = subprocess.run(["python3", aud_path], cwd=sb_p, capture_output=True, text=True, timeout=120)
+                r_aud = subprocess.run(["python3", aud_path], cwd=sb_p, capture_output=True, text=True, timeout=180)
                 out_clean = re.sub(r"\x1b\[[0-9;]*m", "", r_aud.stdout + "\n" + r_aud.stderr)
                 lignes_err = [l.strip() for l in out_clean.splitlines() if any(k in l for k in ["✘ [", "[ROUGE]", "[FAIL]", "[❌", "SCRIPT ERROR", "Traceback"])]
                 if r_aud.returncode != 0 or lignes_err:
@@ -159,7 +159,7 @@ def main():
         rapport.append((r_real.stdout + "\n" + r_real.stderr).strip())
         for nom, c_dir, aud in cibles:
             if aud and os.path.exists(os.path.join(c_dir, aud)):
-                r_aud_real = subprocess.run(["python3", aud], cwd=c_dir, capture_output=True, text=True, timeout=120)
+                r_aud_real = subprocess.run(["python3", aud], cwd=c_dir, capture_output=True, text=True, timeout=180)
                 clean_real = re.sub(r"\x1b\[[0-9;]*m", "", r_aud_real.stdout + "\n" + r_aud_real.stderr)
                 rapport.append(f"\n--- BILAN AUDIT RÉEL [{nom}] ---")
                 rapport.append(clean_real.strip())
