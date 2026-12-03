@@ -85,7 +85,7 @@ def main():
     
     bilan_audit_sb = ""
     if not erreurs and cibles:
-        p_prog = subprocess.Popen(["zenity", "--progress", "--pulsate", "--no-cancel", "--title=🛡️ Sas IA v4", "--text=⏳ 1/3 Clonage sécurisé dans /tmp & exécution à blanc...", "--width=420"], stdin=subprocess.PIPE)
+        p_prog = subprocess.Popen(["zenity", "--progress", "--pulsate", "--cancel-label=🛑 Arrêter le Sas", "--title=🛡️ Sas IA v4", "--text=⏳ 1/3 Clonage sécurisé dans /tmp & exécution à blanc...", "--width=420"], stdin=subprocess.PIPE)
         sb = tempfile.mkdtemp(prefix="sas_sb_")
         cmd_sb = cmd_corr
         mapping = []
@@ -147,7 +147,7 @@ def main():
     noms_c = ", ".join(n for n, _, _ in cibles) or "Système général"
     ok_msg = f"✅ 100 % VALIDÉ EN BAC À SABLE (/tmp) !\nCibles : {noms_c}{bilan_audit_sb}\n\nExécuter maintenant sur ton vrai dossier ?"
     if subprocess.run(["zenity", "--question", "--title=🛡️ Sas IA v4 — Prêt à Exécuter", "--text=" + ok_msg, "--width=540"]).returncode == 0:
-        p_prog_real = subprocess.Popen(["zenity", "--progress", "--pulsate", "--no-cancel", "--title=🛡️ Sas IA v4", "--text=⚡ 3/3 Application réelle & vérification finale...", "--width=420"], stdin=subprocess.PIPE)
+        p_prog_real = subprocess.Popen(["zenity", "--progress", "--pulsate", "--cancel-label=🛑 Arrêter le Sas", "--title=🛡️ Sas IA v4", "--text=⚡ 3/3 Application réelle & vérification finale...", "--width=420"], stdin=subprocess.PIPE)
         rapport = [f"=== RAPPORT EXÉCUTION SAS IA v4 ({datetime.now().strftime('%d/%m/%Y %H:%M:%S')}) ===", f"Cibles : {noms_c}", ""]
         for nom, c_dir, aud in cibles:
             if os.path.isdir(os.path.join(c_dir, ".git")):
