@@ -8,7 +8,7 @@ import shutil as _sh
 def _expliquer_fr(msg):
     m = str(msg)
     if "TimeoutExpired" in m:
-        return "⏱️ Délai dépassé : l'audit du projet a pris plus de temps que prévu (Core i3 occupé).\n💡 Conseil : Ferme les autres applications lourdes ou relance le Sas."
+        return "⏱️ Délai dépassé : l'audit du projet a pris plus de temps que prévu (Core i3 occupé).\n💡 Conseil : Ferme les autres applications lourdes ou relance le Sas.\n\n--- TRACE TECHNIQUE BRUTE ---\n" + m
     if "IndentationError" in m:
         return m + "\n💡 Conseil : Problème d'alignement (espaces/tabulations) dans le code Python."
     if "SyntaxError" in m or "Parse Error" in m:
