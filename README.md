@@ -1,14 +1,12 @@
-# 🛡️ Sas IA Guard (v5 Universel)
+# Sas IA Guard (v5 Universel)
 
-Bouclier d'exécution sécurisée pour commandes générées par IA sous Linux.
+Bouclier d'execution securisee pour commandes generees par IA sous Linux.
 
 ## Fonctionnement
-1. **Analyse syntaxique à blanc** (Python, Bash, détection d'URLs coupées ou de balises non fermées).
-2. **Détection universelle** de n'importe quel dossier ciblé sur le système (`~/...`, `$HOME/...`, `/...`).
-3. **Clonage en bac à sable (`/tmp`)** et exécution à blanc avant toute modification réelle.
-4. **Audits automatiques & Snapshot Git** avant application sur le dossier réel.
+1. Analyse syntaxique a blanc (Python, Bash, detection d'URLs coupees).
+2. Detection universelle de n'importe quel dossier cible sur le systeme.
+3. Clonage en bac a sable (/tmp) et execution a blanc avant modification reelle.
+4. Audits automatiques et Snapshot Git avant application.
 
 ## Installation rapide (Linux)
-```bash
-bash install.sh
-```
+    bash install.sh
