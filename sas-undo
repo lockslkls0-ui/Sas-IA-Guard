@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 import os, subprocess
 
-projets = ["/tmp/sas_sb_tlo6lsqm/Caillou_Survival", "/tmp/sas_sb_tlo6lsqm/Caillou_Link_Pro", "/tmp/sas_sb_tlo6lsqm/tiffany", "/tmp/sas_sb_tlo6lsqm/labo_finance"]
+home = os.path.expanduser("~")
 recents = []
-for p in projets:
-    ep = os.path.expanduser(p)
+for nom in os.listdir(home):
+    ep = os.path.join(home, nom)
     if os.path.isdir(os.path.join(ep, ".git")):
         r = subprocess.run(["git", "-C", ep, "log", "-n", "1", "--format=%ct|%h|%s"], capture_output=True, text=True)
         if r.returncode == 0 and "|" in r.stdout:
             ts, h, msg = r.stdout.strip().split("|", 2)
-            recents.append((int(ts), os.path.basename(ep), ep, h, msg))
+            recents.append((int(ts), nom, ep, h, msg))
 
 if not recents:
     subprocess.run(["zenity", "--info", "--text=Aucun snapshot Git récent trouvé."])
