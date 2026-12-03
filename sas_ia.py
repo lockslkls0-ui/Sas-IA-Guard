@@ -1,7 +1,21 @@
 #!/usr/bin/env python3
-import os, sys, re, shutil, tempfile, subprocess
+import os, sys, re, shutil, tempfile, subprocess, traceback
 from datetime import datetime
 import shutil as _sh
+
+
+# TRADUCTEUR_ERREURS_FR
+def _expliquer_fr(msg):
+    m = str(msg)
+    if "IndentationError" in m:
+        return m + "\n💡 Conseil : Problème d'alignement (espaces/tabulations) dans le code Python."
+    if "SyntaxError" in m or "Parse Error" in m:
+        return m + "\n💡 Conseil : Faute de frappe ou parenthèse/guillemet manquant dans le script."
+    if "tronqué" in m or "Fichier Vide" in m:
+        return m + "\n💡 Conseil : Un fichier est trop court (< 25 lignes). Il faut restaurer son contenu complet."
+    if "No such file" in m:
+        return m + "\n💡 Conseil : Chemin de fichier introuvable, vérifie le nom du dossier."
+    return m if m.strip() else "Erreur interne silencieuse détectée (code retour non nul)."
 
 def main():
     
@@ -69,7 +83,7 @@ def main():
     
     bilan_audit_sb = ""
     if not erreurs and cibles:
-        p_prog = subprocess.Popen(["zenity", "--progress", "--pulsate", "--no-cancel", "--title=🛡️ Sas IA v4", "--text=⏳ Test en bac à sable & audits en cours...", "--width=420"], stdin=subprocess.PIPE)
+        p_prog = subprocess.Popen(["zenity", "--progress", "--pulsate", "--no-cancel", "--title=🛡️ Sas IA v4", "--text=⏳ 1/3 Clonage sécurisé dans /tmp & exécution à blanc...", "--width=420"], stdin=subprocess.PIPE)
         sb = tempfile.mkdtemp(prefix="sas_sb_")
         cmd_sb = cmd_corr
         mapping = []
@@ -131,7 +145,7 @@ def main():
     noms_c = ", ".join(n for n, _, _ in cibles) or "Système général"
     ok_msg = f"✅ 100 % VALIDÉ EN BAC À SABLE (/tmp) !\nCibles : {noms_c}{bilan_audit_sb}\n\nExécuter maintenant sur ton vrai dossier ?"
     if subprocess.run(["zenity", "--question", "--title=🛡️ Sas IA v4 — Prêt à Exécuter", "--text=" + ok_msg, "--width=540"]).returncode == 0:
-        p_prog_real = subprocess.Popen(["zenity", "--progress", "--pulsate", "--no-cancel", "--title=🛡️ Sas IA v4", "--text=⚡ Étape 2/2 : Exécution réelle & audits finaux...", "--width=420"], stdin=subprocess.PIPE)
+        p_prog_real = subprocess.Popen(["zenity", "--progress", "--pulsate", "--no-cancel", "--title=🛡️ Sas IA v4", "--text=⚡ 3/3 Application réelle & vérification finale...", "--width=420"], stdin=subprocess.PIPE)
         rapport = [f"=== RAPPORT EXÉCUTION SAS IA v4 ({datetime.now().strftime('%d/%m/%Y %H:%M:%S')}) ===", f"Cibles : {noms_c}", ""]
         for nom, c_dir, aud in cibles:
             if os.path.isdir(os.path.join(c_dir, ".git")):
@@ -154,9 +168,7 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except Exception as e:
-        import traceback
-        err_txt = "❌ ERREUR INTERNE SAS IA v4 :\n\n" + traceback.format_exc()
-        open("/tmp/sas_crash.txt", "w", encoding="utf-8").write(err_txt)
-        subprocess.run(["zenity", "--error", "--title=🛑 Crash Sas IA v4", "--text=" + err_txt[:1500], "--width=620"])
-        sys.exit(1)
+    except Exception as _e:
+        _tb = traceback.format_exc()
+        open("/tmp/sas_crash.txt", "w", encoding="utf-8").write(_tb)
+        subprocess.run(["zenity", "--error", "--title=🚨 Crash Interne Sas IA intercepté", "--text=" + _expliquer_fr(_tb[-900:]), "--width=560"])
