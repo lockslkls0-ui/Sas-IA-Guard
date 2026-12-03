@@ -19,11 +19,15 @@ def main():
     os.makedirs(LOG_DIR, exist_ok=True)
     LOG_FILE = os.path.join(LOG_DIR, "dernier_rapport_sas.txt")
     
-    r_in = subprocess.run(
-        ["zenity", "--text-info", "--editable", "--title=🛡️ Sas de Validation IA (v4 Multi-Cibles)",
-         "--text=Colle ici la commande de l'IA puis clique sur Valider :", "--width=740", "--height=440"],
-        capture_output=True, text=True
-    )
+    if len(sys.argv) > 1:
+        class _R: returncode = 0; stdout = " ".join(sys.argv[1:])
+        r_in = _R()
+    else:
+        r_in = subprocess.run(
+            ["zenity", "--text-info", "--editable", "--title=🛡️ Sas de Terminal Universel (v5 Pro)",
+             "--text=Colle ici ta commande (Terminal ou IA) puis clique sur Valider :", "--width=740", "--height=440"],
+            capture_output=True, text=True
+        )
     _mf, _mfb = os.path.expanduser("~/.local/bin/maillon_fort.py"), os.path.expanduser("~/.local/bin/.backups_anneau/maillon_fort.py")
     if not os.path.exists(_mf) or subprocess.run(["python3", "-m", "py_compile", _mf], capture_output=True).returncode != 0:
         if os.path.exists(_mfb): _sh.copy2(_mfb, _mf)
@@ -33,6 +37,8 @@ def main():
     
     cmd_brut = r_in.stdout
     erreurs, alertes = [], []
+    if re.search(r"\brm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+(/|~|\$HOME|\*)(\s|$)", cmd_brut):
+        erreurs.append("BOUCLIER ANTI-DESTRUCTION : Suppression recursive sur un dossier racine interdite !")
     
     for tag in re.findall(r"<<\s*['\"]?([A-Za-z0-9_]+)['\"]?", cmd_brut):
         if len(re.findall(rf"^\s*{tag}\s*$", cmd_brut, re.M)) < 1:
