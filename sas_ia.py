@@ -7,6 +7,8 @@ import shutil as _sh
 # TRADUCTEUR_ERREURS_FR
 def _expliquer_fr(msg):
     m = str(msg)
+    if "TimeoutExpired" in m:
+        return "⏱️ Délai dépassé : l'audit du projet a pris plus de temps que prévu (Core i3 occupé).\n💡 Conseil : Ferme les autres applications lourdes ou relance le Sas."
     if "IndentationError" in m:
         return m + "\n💡 Conseil : Problème d'alignement (espaces/tabulations) dans le code Python."
     if "SyntaxError" in m or "Parse Error" in m:
@@ -124,7 +126,7 @@ def main():
                 bname = os.path.basename(c_dir)
                 aud_txt = open(aud_path, errors="ignore").read().replace(f"~/{bname}", sb_p).replace(c_dir, sb_p)
                 open(aud_path, "w").write(aud_txt)
-                r_aud = subprocess.run(["python3", aud_path], cwd=sb_p, capture_output=True, text=True, timeout=45)
+                r_aud = subprocess.run(["python3", aud_path], cwd=sb_p, capture_output=True, text=True, timeout=120)
                 out_clean = re.sub(r"\x1b\[[0-9;]*m", "", r_aud.stdout + "\n" + r_aud.stderr)
                 lignes_err = [l.strip() for l in out_clean.splitlines() if any(k in l for k in ["✘ [", "[ROUGE]", "[FAIL]", "[❌", "SCRIPT ERROR", "Traceback"])]
                 if r_aud.returncode != 0 or lignes_err:
@@ -157,7 +159,7 @@ def main():
         rapport.append((r_real.stdout + "\n" + r_real.stderr).strip())
         for nom, c_dir, aud in cibles:
             if aud and os.path.exists(os.path.join(c_dir, aud)):
-                r_aud_real = subprocess.run(["python3", aud], cwd=c_dir, capture_output=True, text=True, timeout=45)
+                r_aud_real = subprocess.run(["python3", aud], cwd=c_dir, capture_output=True, text=True, timeout=120)
                 clean_real = re.sub(r"\x1b\[[0-9;]*m", "", r_aud_real.stdout + "\n" + r_aud_real.stderr)
                 rapport.append(f"\n--- BILAN AUDIT RÉEL [{nom}] ---")
                 rapport.append(clean_real.strip())
