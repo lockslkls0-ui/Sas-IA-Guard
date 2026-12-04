@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=📐 Radiographie Visuelle Projet
+Exec=python3 /home/user/.local/bin/radiographie_projet.py
+Icon=applications-graphics
+Terminal=false
